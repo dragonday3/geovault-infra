@@ -86,7 +86,7 @@ services:
 
   checkov:
     profiles: [tools]
-    image: bridgecrew/checkov:3.4.6@sha256:b4b7e9d419ddb9ae7a257678ee39cb5d9e5569f604723297dd9cec7fd4571bff
+    image: bridgecrew/checkov:3.4.11@sha256:68da9ede242807850ab346b533dc1e4d2b00e15a9e6b4b595654d39c7f2e2566
     volumes:
       - .:/work:ro
     # exercises/ is skipped here: it is insecure on purpose and has its own CI job (plan scans).
