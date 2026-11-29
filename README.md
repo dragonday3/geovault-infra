@@ -198,4 +198,4 @@ docs/exercises/              exercise write-ups with captured evidence
 | C1 ✓ | Modules, local emulator, verifier, Checkov gate, CI | free |
 | **C2** ✓ | GitHub OIDC roles for plan and apply (no stored keys), CI plan/apply jobs (inert until C4), state bucket bootstrap | free |
 | **C3** ✓ | Misconfiguration exercise on the emulator: a deliberately public bucket, detected (plan scan, account scanner, anonymous read), fixed, then prevented by the account guardrail | free |
-| C4 | Real deployment in ap-south-1 for a short audit window: cost estimate first, then Prowler before and after, and `terraform destroy` | billable, needs approval |
+| C4 | Real deployment in ap-south-1 for a short audit window: Prowler before and after, then `terraform destroy`. **Estimate: [docs/cost-estimate.md](docs/cost-estimate.md)**, ≈ $14.89/month, ≈ AUD 11–12.5 for a 14-day window. | billable, needs approval |
