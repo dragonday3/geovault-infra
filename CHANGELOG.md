@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### App MFA key (2026-11-30)
+- `modules/secrets` generates `GEOVAULT_MFA_KEY` (32 random bytes as 64 hex, the format the
+  app validates) and stores it as the SSM SecureString `/geovault/<env>/mfa-key`. It is kept
+  separate from the JWT secret, so rotating that during an incident keeps users' MFA working.
+- The verifier now checks that every expected app secret is present by name (5), not just a
+  count.
+
 ### Milestone C3: public-bucket misconfiguration exercise (2026-11-21)
 
 - `terraform/exercises/public-bucket`: a deliberately public "partner export" bucket in a

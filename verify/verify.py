@@ -170,7 +170,9 @@ check("IAM", "only SSM core managed policy attached", attached == ["AmazonSSMMan
 
 # --- Secrets --------------------------------------------------------------------------------
 params = ssm.get_parameters_by_path(Path=PARAM_PATH, Recursive=True, WithDecryption=False)["Parameters"]
-check("Secrets", "app secrets present in SSM", len(params) >= 4, f"{len(params)} under {PARAM_PATH}")
+names = {p["Name"].rsplit("/", 1)[-1] for p in params}
+expected_names = {"postgres-password", "db-password", "jwt-secret", "geoserver-admin-password", "mfa-key"}
+check("Secrets", "all app secrets present in SSM (incl. MFA key)", expected_names <= names, f"{len(params)} under {PARAM_PATH}")
 plain = [p["Name"] for p in params if p["Type"] != "SecureString"]
 check("Secrets", "all parameters are SecureString", not plain, str(plain))
 meta = ssm.describe_parameters(ParameterFilters=[{"Key": "Path", "Option": "Recursive", "Values": [PARAM_PATH]}])["Parameters"]

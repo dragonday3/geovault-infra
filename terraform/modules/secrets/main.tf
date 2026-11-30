@@ -25,4 +25,20 @@ resource "aws_ssm_parameter" "this" {
   value    = each.value.result
 }
 
-output "parameter_names" { value = [for p in aws_ssm_parameter.this : p.name] }
+# MFA encryption key (GEOVAULT_MFA_KEY): exactly 32 random bytes as 64 hex characters, the
+# format the app validates. Separate from the JWT secret so rotating that keeps MFA working.
+# Losing it disables every user's MFA, so it must survive redeploys: never taint or recreate it.
+resource "random_id" "mfa_key" {
+  byte_length = 32
+}
+
+resource "aws_ssm_parameter" "mfa_key" {
+  name   = "${var.param_path}/mfa-key"
+  type   = "SecureString"
+  key_id = var.kms_key_arn
+  value  = random_id.mfa_key.hex
+}
+
+output "parameter_names" {
+  value = concat([for p in aws_ssm_parameter.this : p.name], [aws_ssm_parameter.mfa_key.name])
+}
