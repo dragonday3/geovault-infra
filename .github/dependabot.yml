@@ -2,7 +2,7 @@
 version: 2
 updates:
   - package-ecosystem: terraform
-    directories: ["/terraform/envs/local", "/terraform/envs/aws", "/terraform/envs/aws-bootstrap"]
+    directories: ["/terraform/envs/local", "/terraform/envs/aws", "/terraform/envs/aws-bootstrap", "/terraform/exercises/public-bucket"]
     schedule:
       interval: weekly
   - package-ecosystem: docker-compose
@@ -13,6 +13,10 @@ updates:
     directory: /verify
     schedule:
       interval: weekly
+    ignore:
+      # Python minor upgrades (3.13+) are deliberate, not weekly patches; 3.12 digests still update.
+      - dependency-name: "python"
+        versions: [">=3.13"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

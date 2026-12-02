@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Dependencies (2026-12-02)
+- Merged Dependabot #2–#7:
+  - configure-aws-credentials v6.3.1 (the SHA was checked against the official tag);
+  - MiniStack 1.5.44;
+  - Checkov 3.4.11;
+  - hashicorp/aws 6.74.0 in all three environments.
+  The C3 exercise lock file was moved to 6.74.0 as well.
+- Verified locally on the new tools: emulator apply, verifier 68/68, C3 exercise (all
+  expectations held), Checkov 0 failed.
+- **Rejected #1** (verifier image Python 3.12 → 3.15). It is pinned to the current
+  `python:3.12-slim` digest instead, and `dependabot.yml` ignores Python ≥ 3.13 (deliberate
+  upgrades only). The exercise directory is now covered by Dependabot.
+
 ### App MFA key (2026-11-30)
 - `modules/secrets` generates `GEOVAULT_MFA_KEY` (32 random bytes as 64 hex, the format the
   app validates) and stores it as the SSM SecureString `/geovault/<env>/mfa-key`. It is kept
