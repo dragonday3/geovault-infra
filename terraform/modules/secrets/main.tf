@@ -12,7 +12,7 @@ variable "param_path" { type = string }
 variable "kms_key_arn" { type = string }
 
 resource "random_password" "this" {
-  for_each = toset(["postgres-password", "db-password", "jwt-secret", "geoserver-admin-password"])
+  for_each = toset(["postgres-password", "db-password", "api-db-password", "jwt-secret", "geoserver-admin-password"])
   length   = 48
   special  = false # used inside connection URLs
 }

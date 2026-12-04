@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### API database role secret (2026-12-05)
+- `modules/secrets` also generates `api-db-password`, stored at `/geovault/<env>/api-db-password`.
+  It is the runtime role the app uses since geovault R-15. That role can only append to the
+  audit log. The owner password (`db-password`) is now needed only by the one-shot migrate job.
+- The verifier expects it by name. Mutation-checked: deleting the parameter fails the check.
+
 ### Dependencies (2026-12-02)
 - Merged Dependabot #2–#7:
   - configure-aws-credentials v6.3.1 (the SHA was checked against the official tag);
