@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Dependencies (2026-12-17)
+- Merged Dependabot PRs:
+  - #9: configure-aws-credentials v6.3.2. The pinned SHA `dc15517b` was checked against the
+    official tag.
+  - #10: Terraform 1.17.3.
+  - #12: Checkov 3.4.14.
+  - #13: MiniStack 1.6.0.
+  - #14–#17: hashicorp/aws 6.75.0 in all three environments and the C3 exercise.
+- Verified locally on fresh containers with the new versions: emulator apply (60 resources),
+  verifier 68/68, C3 exercise (all expectations held), Checkov 0 failed.
+
 ### API database role secret (2026-12-05)
 - `modules/secrets` also generates `api-db-password`, stored at `/geovault/<env>/api-db-password`.
   It is the runtime role the app uses since geovault R-15. That role can only append to the
